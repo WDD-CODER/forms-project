@@ -1,0 +1,49 @@
+<section class="first-form">
+    <form [formGroup]="form">
+        <h1> Second Form</h1>
+        {{form.value | json}}
+        <label for="name">
+            Full formControlName:
+            <input minlength="3" id="name" type="text" formControlName="name">
+            <ng-container *ngIf="form.controls['name'] as name">
+                <span *ngIf="name.errors?.['required']">User Name Is Required</span>
+                <span *ngIf="name.errors?.['minlength']">User Name Must Be At Least 3 Letters</span>
+                <span *ngIf="name.errors?.['onlyLowerCaseLetters'] as errorMsg">{{errorMsg}}</span>
+            </ng-container>
+            <!-- <p *ngIf="formControlName.invalid && formControlName.touched" class="errors">
+            </p> -->
+        </label>
+        <section formArrayName="userInfos">
+            <section *ngFor="  
+            let userInfo of $any(form.controls['userInfos']).controls;
+            let idx = index
+            " 
+            [formGroupName]="idx">
+            <p>userInfo {{idx + 1}}</p>
+                <label for="email">
+                    Email Address:
+                    <input id="email" type="email" formControlName="email">
+                </label>
+                <label for="phone">
+                    Phone Number:
+                    <input id="phone" type="email" formControlName="phone">
+                </label>
+            </section>
+        </section>
+
+        <button (click)="onAddUserInfo()">Add User-info</button>
+        <label for="role">
+            User Role:
+            <select id="role" formControlName="role">
+                <option value="admin">Admin</option>
+                <option value="editor">Editor</option>
+                <option value="viewer">Viewer</option>
+            </select>
+        </label>
+
+        <section class="actions">
+            <button [disabled]="form.invalid" type="submit">Save Changes</button>
+            <button type="button" (click)="onCancel()">Cancel</button>
+        </section>
+    </form>
+</section>
